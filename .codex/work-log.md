@@ -24,3 +24,11 @@
   - `composer run phpcs`: failed on pre-existing line-length warnings in `src/Analyzer.php` and `src/Yaml.php`.
 - Incomplete: PHPCS still reports existing line-length warnings unrelated to the PHPUnit advisory update.
 - Next: Optionally clean up the existing PHPCS warnings in a separate focused change.
+
+## 2026-11-26 Dependency Maintenance
+
+- Raised the Symfony YAML development constraint to `^7.4.23` to resolve two published advisories, and declared the required `ext-mbstring` runtime extension.
+- Updated 19 locked dependencies within existing major-version constraints, including YAML 7.4.24, Guzzle 7.17.0, PSR-7 2.13.6, Intl IDN polyfill 1.43.0, PHPStan 2.3.7 and PHPUnit 12.5.45. The local lock and vendor remain intentionally ignored.
+- Made the nullable validation context parameter explicit for PHP 8.4+ compatibility.
+- Verification: Composer audit and platform checks passed; PHPUnit 18 tests / 34 assertions, PHPCS and PHPStan passed. Regenerating both compiled language resources produced no tracked changes. Standalone E2E passed in Docker and no-dev staging (5 each); Docker PHP 8.3 meets runtime requirements.
+- Pending: package release/tag/push, production deployment and WordPress plugin integration were not performed.
