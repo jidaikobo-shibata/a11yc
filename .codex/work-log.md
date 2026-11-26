@@ -32,3 +32,11 @@
 - Made the nullable validation context parameter explicit for PHP 8.4+ compatibility.
 - Verification: Composer audit and platform checks passed; PHPUnit 18 tests / 34 assertions, PHPCS and PHPStan passed. Regenerating both compiled language resources produced no tracked changes. Standalone E2E passed in Docker and no-dev staging (5 each); Docker PHP 8.3 meets runtime requirements.
 - Pending: package release/tag/push, production deployment and WordPress plugin integration were not performed.
+
+## 2026-11-26 Pre-release correctness fixes
+
+- Corrected relative image URL resolution using the existing Guzzle PSR-7 URI resolver, preserving encoded path characters.
+- Preserved `alt="0"` in image listings and stopped reporting it as an empty alternative text. Recognized images inside buttons with or without attributes as important images.
+- Explicit Japanese/English language options now select matching bundled resources unless an explicit resource path is provided. With neither option, the application defaults remain unchanged.
+- Added four regression tests. PHPUnit passed with 22 tests and 60 assertions; PHPCS and PHPStan passed; Docker and no-dev staging E2E each passed 5 tests.
+- Pending: release/tag/push, production deployment and WordPress plugin integration. Wider HTML parser and API design improvements remain separate tasks.
