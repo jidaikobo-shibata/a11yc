@@ -52,3 +52,9 @@
 - ARIA 1.2で列挙値が明確な11属性の設定値を検査し、不正なトークンを4.1.2関連のErrorとして表示する。属性の適用先や参照先の存在確認は別の検査として扱う。空の値はこの検査の対象外。
 - 名前のないボタンの検査とHTMLのDOM解析結果を共有する。PHPUnit 58件、PHPStan、PHPCS、Docker standaloneのHTML・JSON応答を確認。
 - パッケージ公開とWordPress側への取り込みは未実施。
+
+## 2026-12-18 ARIA参照先とautocompleteの自動チェック
+
+- aria-labelledby と aria-describedby の参照IDが検査HTML内に見つからない場合、4.1.2関連のNoticeとして公開ページでの確認を促す。
+- 記述済みautocompleteについて、既知のフィールドトークン・順序・入力欄との組み合わせを検査し、無効値を1.3.5関連のErrorにする。指定漏れや入力者本人の情報かどうかは判定対象外。
+- 日英メッセージとリソースを追加。PHPUnit 75件、PHPStan、PHPCS、Docker standalone のHTMLとJSONを確認。パッケージ公開とjwp-a11yへの取り込みは未実施。

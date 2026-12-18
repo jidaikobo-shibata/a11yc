@@ -2929,6 +2929,25 @@ In addition to analyzing this accessibility checker, you can also use <a href="h
         0 => '4-1-2',
       ),
     ),
+    'aria_reference_target_missing' =>
+    array (
+      'title' => 'ARIA reference target was not found',
+      'message' => 'The checked HTML does not contain an element referenced by an ARIA attribute. Check the published page for the referenced element and verify that it supplies the intended name or description.',
+      'notice' => true,
+      'criterions' =>
+      array (
+        0 => '4-1-2',
+      ),
+    ),
+    'autocomplete_value_invalid' =>
+    array (
+      'title' => 'Autocomplete attribute has an invalid value',
+      'message' => 'The autocomplete attribute value is invalid. Check that the tokens are in the correct order and that the field token is valid for this control.',
+      'criterions' =>
+      array (
+        0 => '1-3-5',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'here link',

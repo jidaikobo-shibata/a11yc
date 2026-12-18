@@ -2969,6 +2969,25 @@ Understandingでは、文脈に依存した読み方（典型的な例は「方�
         0 => '4-1-2',
       ),
     ),
+    'aria_reference_target_missing' =>
+    array (
+      'title' => 'ARIA属性が参照する要素を確認',
+      'message' => '検査したHTMLにARIA属性の参照先が見つかりません。公開ページで参照先の要素が存在し、名前や説明が伝わるか確認してください。',
+      'notice' => true,
+      'criterions' =>
+      array (
+        0 => '4-1-2',
+      ),
+    ),
+    'autocomplete_value_invalid' =>
+    array (
+      'title' => 'autocomplete属性の値が妥当か確認',
+      'message' => 'autocomplete属性の値が無効です。入力欄に合う値と、トークンの記述順を確認してください。',
+      'criterions' =>
+      array (
+        0 => '1-3-5',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'リンクの目的が明確でないリンク文字列が存在しないか確認',
