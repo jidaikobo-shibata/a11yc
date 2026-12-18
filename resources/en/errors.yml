@@ -88,6 +88,12 @@ errors:
     criterions:
       - 2-5-3
 
+  aria_attribute_not_permitted:
+    title: ARIA attribute is not permitted on this role
+    message: The indicated ARIA attribute cannot be used on this role. Use an attribute supported by the role of the element.
+    criterions:
+      - 4-1-2
+
   here_link:
     title: here link
     message: Do not link something like "here" as a link

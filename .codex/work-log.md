@@ -63,3 +63,9 @@
 
 - プレーンテキストのボタンとリンクで、表示テキストがaria-labelに含まれない場合を2.5.3のNoticeとして検出する。aria-labelledbyによる名前の上書きがあるときや、子要素を含むときは対象外とする。
 - 日英リソースと回帰テストを追加。PHPUnit 85件、PHPCS、PHPStan、Docker standaloneのHTML・JSONで確認。パッケージ公開とjwp-a11yへの取り込みは未実施。
+
+## 2026-12-18 ロールに使えないARIA属性の検査
+
+- 仕様書に沿って aria-checked、aria-pressed、aria-label、aria-labelledby の適用可否を検査し、確定できる禁止の組み合わせを4.1.2関連のErrorにする。結果には判定した暗黙・明示ロールと属性名を出す。
+- 日英リソースを追加。PHPUnit 107件、PHPStan、PHPCS、Docker standaloneのHTML・JSON応答を確認。既存の属性値や参照先チェックは維持した。
+- パッケージ公開とWordPress側への取り込みは未実施。

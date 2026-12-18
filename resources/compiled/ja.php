@@ -2998,6 +2998,15 @@ Understandingでは、文脈に依存した読み方（典型的な例は「方�
         0 => '2-5-3',
       ),
     ),
+    'aria_attribute_not_permitted' =>
+    array (
+      'title' => 'ロールに使えないARIA属性がないか確認',
+      'message' => 'このロールには、該当箇所に示したARIA属性を指定できません。要素の役割に合う属性を使ってください。',
+      'criterions' =>
+      array (
+        0 => '4-1-2',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'リンクの目的が明確でないリンク文字列が存在しないか確認',

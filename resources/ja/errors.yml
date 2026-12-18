@@ -88,6 +88,12 @@ errors:
     criterions:
       - 2-5-3
 
+  aria_attribute_not_permitted:
+    title: ロールに使えないARIA属性がないか確認
+    message: このロールには、該当箇所に示したARIA属性を指定できません。要素の役割に合う属性を使ってください。
+    criterions:
+      - 4-1-2
+
   here_link:
     title: リンクの目的が明確でないリンク文字列が存在しないか確認
     message: 「こちら」のような文字列をリンクにしないでください

@@ -2958,6 +2958,15 @@ In addition to analyzing this accessibility checker, you can also use <a href="h
         0 => '2-5-3',
       ),
     ),
+    'aria_attribute_not_permitted' =>
+    array (
+      'title' => 'ARIA attribute is not permitted on this role',
+      'message' => 'The indicated ARIA attribute cannot be used on this role. Use an attribute supported by the role of the element.',
+      'criterions' =>
+      array (
+        0 => '4-1-2',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'here link',
