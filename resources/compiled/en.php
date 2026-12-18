@@ -2948,6 +2948,16 @@ In addition to analyzing this accessibility checker, you can also use <a href="h
         0 => '1-3-5',
       ),
     ),
+    'visible_label_missing_from_name' =>
+    array (
+      'title' => 'Visible label is missing from the accessible name',
+      'message' => 'The button or link text is missing from its aria-label. Check the visible label on the published page and include that text in the accessible name.',
+      'notice' => true,
+      'criterions' =>
+      array (
+        0 => '2-5-3',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'here link',

@@ -58,3 +58,8 @@
 - aria-labelledby と aria-describedby の参照IDが検査HTML内に見つからない場合、4.1.2関連のNoticeとして公開ページでの確認を促す。
 - 記述済みautocompleteについて、既知のフィールドトークン・順序・入力欄との組み合わせを検査し、無効値を1.3.5関連のErrorにする。指定漏れや入力者本人の情報かどうかは判定対象外。
 - 日英メッセージとリソースを追加。PHPUnit 75件、PHPStan、PHPCS、Docker standalone のHTMLとJSONを確認。パッケージ公開とjwp-a11yへの取り込みは未実施。
+
+## 2026-12-18 表示ラベルとアクセシブルな名前の比較
+
+- プレーンテキストのボタンとリンクで、表示テキストがaria-labelに含まれない場合を2.5.3のNoticeとして検出する。aria-labelledbyによる名前の上書きがあるときや、子要素を含むときは対象外とする。
+- 日英リソースと回帰テストを追加。PHPUnit 85件、PHPCS、PHPStan、Docker standaloneのHTML・JSONで確認。パッケージ公開とjwp-a11yへの取り込みは未実施。

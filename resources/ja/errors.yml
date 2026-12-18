@@ -81,6 +81,13 @@ errors:
     criterions:
       - 1-3-5
 
+  visible_label_missing_from_name:
+    title: 表示ラベルがアクセシブルな名前に含まれているか確認
+    message: ボタンやリンクに表示される文字がaria-labelに含まれていません。公開ページで表示ラベルを確認し、アクセシブルな名前にも同じ文字を含めてください。
+    notice: true
+    criterions:
+      - 2-5-3
+
   here_link:
     title: リンクの目的が明確でないリンク文字列が存在しないか確認
     message: 「こちら」のような文字列をリンクにしないでください

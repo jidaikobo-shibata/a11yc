@@ -2988,6 +2988,16 @@ Understandingでは、文脈に依存した読み方（典型的な例は「方�
         0 => '1-3-5',
       ),
     ),
+    'visible_label_missing_from_name' =>
+    array (
+      'title' => '表示ラベルがアクセシブルな名前に含まれているか確認',
+      'message' => 'ボタンやリンクに表示される文字がaria-labelに含まれていません。公開ページで表示ラベルを確認し、アクセシブルな名前にも同じ文字を含めてください。',
+      'notice' => true,
+      'criterions' =>
+      array (
+        0 => '2-5-3',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'リンクの目的が明確でないリンク文字列が存在しないか確認',
