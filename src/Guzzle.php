@@ -153,7 +153,8 @@ class Guzzle
         if (! in_array($scheme, array('http', 'https'), true) || $host === '') {
             return array();
         }
-        if (isset($parts['user']) || isset($parts['pass'])) {
+        $defaultPort = $scheme === 'https' ? 443 : 80;
+        if (($parts['port'] ?? $defaultPort) !== $defaultPort || isset($parts['user']) || isset($parts['pass'])) {
             return array();
         }
         if ($host === 'localhost' || str_ends_with($host, '.localhost')) {
@@ -199,22 +200,60 @@ class Guzzle
 
     private static function resolveHost(string $host): array
     {
-        if (! str_contains($host, '.')) {
+        $deadline = min(self::$deadline ?? INF, (hrtime(true) / 1e9) + 3);
+        $cli = PHP_BINDIR . DIRECTORY_SEPARATOR . 'php';
+        if (! function_exists('proc_open') || ! is_executable($cli)) {
             return array();
         }
 
-        $addresses = array();
-        $records = dns_get_record($host . '.', DNS_A | DNS_AAAA);
-        if (is_array($records)) {
-            foreach ($records as $record) {
+        // Run the system DNS lookup separately so a slow resolver can be stopped.
+        $lookup = <<<'PHP'
+            $records = @dns_get_record($argv[1] . '.', DNS_A | DNS_AAAA);
+            $addresses = [];
+            foreach ($records ?: [] as $record) {
                 $address = $record['ip'] ?? $record['ipv6'] ?? null;
-                if (is_string($address) && $address !== '') {
+                if ($address !== null) {
                     $addresses[] = $address;
                 }
             }
+            echo json_encode(array_values(array_unique($addresses)));
+            PHP;
+        $process = @proc_open(
+            array($cli, '-n', '-r', $lookup, '--', $host),
+            array(0 => array('file', '/dev/null', 'r'), 1 => array('pipe', 'w'), 2 => array('file', '/dev/null', 'w')),
+            $pipes
+        );
+        if (! is_resource($process)) {
+            return array();
         }
 
-        return array_values(array_unique($addresses));
+        $output = '';
+        try {
+            stream_set_blocking($pipes[1], false);
+            while (! feof($pipes[1])) {
+                $remaining = (int) (($deadline - (hrtime(true) / 1e9)) * 1000000);
+                if ($remaining <= 0 || strlen($output) >= 65536) {
+                    return array();
+                }
+                $read = array($pipes[1]);
+                $write = $except = null;
+                if (stream_select($read, $write, $except, intdiv($remaining, 1000000), $remaining % 1000000) !== 1) {
+                    return array();
+                }
+                $chunk = fread($pipes[1], 8192);
+                if ($chunk === false) {
+                    return array();
+                }
+                $output .= $chunk;
+            }
+        } finally {
+            fclose($pipes[1]);
+            proc_terminate($process, 9);
+            proc_close($process);
+        }
+
+        $addresses = json_decode($output, true);
+        return is_array($addresses) ? $addresses : array();
     }
 
     public static function envCheck()

@@ -32,6 +32,8 @@ final class GuzzleSecurityTest extends TestCase
             'IPv4 multicast' => array('http://224.0.0.1/report.pdf'),
             'IPv6 multicast' => array('http://[ff02::1]/report.pdf'),
             'IPv4-mapped IPv6' => array('http://[::ffff:8.8.8.8]/report.pdf'),
+            'nonstandard HTTP port' => array('http://93.184.216.34:8080/report.pdf'),
+            'nonstandard HTTPS port' => array('https://93.184.216.34:8443/report.pdf'),
             'relative URL' => array('/report.pdf'),
         );
     }
