@@ -69,3 +69,8 @@
 - 仕様書に沿って aria-checked、aria-pressed、aria-label、aria-labelledby の適用可否を検査し、確定できる禁止の組み合わせを4.1.2関連のErrorにする。結果には判定した暗黙・明示ロールと属性名を出す。
 - 日英リソースを追加。PHPUnit 107件、PHPStan、PHPCS、Docker standaloneのHTML・JSON応答を確認。既存の属性値や参照先チェックは維持した。
 - パッケージ公開とWordPress側への取り込みは未実施。
+
+## 2026-12-18 ARIA属性を指定できないHTML要素の検査
+
+- ARIA in HTMLがARIA属性を認めないmeta、link、script、style、source、col、colgroupとhidden型のinputを対象にし、該当する属性を要素ごとに1件のErrorにまとめる。HTMLの適合性として報告し、WCAGレベル別件数には加えない。roleの可否と文脈依存の要素は対象外。
+- 日英リソースと回帰テストを追加。PHPUnit 123件、PHPCS、PHPStan、Docker standaloneのHTMLとJSONで確認。パッケージ公開とWordPress側への取り込みは未実施。

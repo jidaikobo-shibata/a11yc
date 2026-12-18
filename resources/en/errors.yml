@@ -94,6 +94,10 @@ errors:
     criterions:
       - 4-1-2
 
+  aria_attributes_prohibited_on_element:
+    title: ARIA attributes are prohibited on this HTML element
+    message: This HTML element does not allow ARIA attributes. Remove the attributes listed for this element.
+
   here_link:
     title: here link
     message: Do not link something like "here" as a link

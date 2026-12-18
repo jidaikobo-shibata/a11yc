@@ -2967,6 +2967,11 @@ In addition to analyzing this accessibility checker, you can also use <a href="h
         0 => '4-1-2',
       ),
     ),
+    'aria_attributes_prohibited_on_element' =>
+    array (
+      'title' => 'ARIA attributes are prohibited on this HTML element',
+      'message' => 'This HTML element does not allow ARIA attributes. Remove the attributes listed for this element.',
+    ),
     'here_link' => 
     array (
       'title' => 'here link',

@@ -3007,6 +3007,11 @@ Understandingでは、文脈に依存した読み方（典型的な例は「方�
         0 => '4-1-2',
       ),
     ),
+    'aria_attributes_prohibited_on_element' =>
+    array (
+      'title' => 'ARIA属性を指定できないHTML要素を確認',
+      'message' => 'このHTML要素にはARIA属性を指定できません。該当箇所に示した属性を削除してください。',
+    ),
     'here_link' => 
     array (
       'title' => 'リンクの目的が明確でないリンク文字列が存在しないか確認',
