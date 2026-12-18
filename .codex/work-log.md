@@ -74,3 +74,9 @@
 
 - ARIA in HTMLがARIA属性を認めないmeta、link、script、style、source、col、colgroupとhidden型のinputを対象にし、該当する属性を要素ごとに1件のErrorにまとめる。HTMLの適合性として報告し、WCAGレベル別件数には加えない。roleの可否と文脈依存の要素は対象外。
 - 日英リソースと回帰テストを追加。PHPUnit 123件、PHPCS、PHPStan、Docker standaloneのHTMLとJSONで確認。パッケージ公開とWordPress側への取り込みは未実施。
+
+## 2026-12-18 日英の参考資料を共通化
+
+- standaloneで整備した達成基準の解説、ガイドラインの導入、日本語名称、補足2件と出典表記を共通リソースへ移した。Documentationで参照用に合成し、解析用Yamlのリソースは変更しない。
+- PHPユニットテストで日英87件と13ガイドライン、AAAの補正、解析データの維持を確認。Dockerでstandaloneの日英一覧・詳細・検索を確認。
+- パッケージ公開は未実施。
