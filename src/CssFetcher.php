@@ -9,7 +9,14 @@ use Jidaikobo\A11yc\Util;
 
 final class CssFetcher
 {
+    private const MAX_COMBINED_BYTES = 4 * 1024 * 1024;
+
     public function fetchCombinedCss(string $url, string $ua = 'using'): string
+    {
+        return Guzzle::withFetchBudget(fn (): string => $this->fetchCssWithinBudget($url, $ua));
+    }
+
+    private function fetchCssWithinBudget(string $url, string $ua): string
     {
         $ua = $ua == 'using' ? Input::userAgent() : $ua;
         if (! is_string($ua)) {
@@ -36,14 +43,11 @@ final class CssFetcher
             }
         }
 
-        $css .= $this->getCssFileFromLink($html, $ua);
-
-        return $css;
+        return $this->getCssFileFromLink($html, $ua, $css);
     }
 
-    private function getCssFileFromLink(string $html, string $ua): string
+    private function getCssFileFromLink(string $html, string $ua, string $css): string
     {
-        $css = '';
         $ua = $ua == 'using' ? Input::userAgent() : $ua;
         $fetcher = new Fetcher();
 
@@ -61,6 +65,9 @@ final class CssFetcher
                     continue;
                 }
                 $current_css = $this->fetchFromInternet($url, $ua);
+                if (strlen($current_css) > self::MAX_COMBINED_BYTES - strlen($css)) {
+                    return $css;
+                }
                 $css .= $current_css;
 
                 if (preg_match_all("/@import *?url *?\((.+?)\)/si", $current_css, $mms)) {
@@ -68,7 +75,11 @@ final class CssFetcher
                         $import_url = trim($import_url, '"');
                         $import_url = trim($import_url, "'");
                         $import_url = $this->normalizeUri($import_url, $url);
-                        $css .= $this->fetchFromInternet($import_url, $ua);
+                        $import = $this->fetchFromInternet($import_url, $ua);
+                        if (strlen($import) > self::MAX_COMBINED_BYTES - strlen($css)) {
+                            return $css;
+                        }
+                        $css .= $import;
                     }
                 }
             }

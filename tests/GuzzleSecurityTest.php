@@ -29,8 +29,29 @@ final class GuzzleSecurityTest extends TestCase
             'file scheme' => array('file:///etc/passwd'),
             'credentials' => array('https://user:pass@93.184.216.34/report.pdf'),
             'single-label host' => array('http://intranet/report.pdf'),
+            'IPv4 multicast' => array('http://224.0.0.1/report.pdf'),
+            'IPv6 multicast' => array('http://[ff02::1]/report.pdf'),
+            'IPv4-mapped IPv6' => array('http://[::ffff:8.8.8.8]/report.pdf'),
             'relative URL' => array('/report.pdf'),
         );
+    }
+
+    public function testResponseSinkEnforcesIndividualAndSharedLimits(): void
+    {
+        $factory = new \ReflectionMethod(Guzzle::class, 'boundedSink');
+        $chunk = str_repeat('a', 4 * 1024 * 1024);
+
+        Guzzle::withFetchBudget(static function () use ($factory, $chunk): void {
+            for ($i = 0; $i < 4; $i++) {
+                $sink = $factory->invoke(null);
+                self::assertSame(strlen($chunk), $sink->write($chunk));
+                self::assertSame(0, $sink->write('a'));
+            }
+
+            self::assertSame(0, $factory->invoke(null)->write('a'));
+        });
+
+        self::assertSame(1, $factory->invoke(null)->write('a'));
     }
 
     public function testPublicRemoteUrlIsAccepted(): void

@@ -48,13 +48,16 @@ final class Fetcher
     {
         $instance = $this->makeClient($url, $options);
 
+        $body = $instance->body;
+        $isHtml = is_string($body) && (bool) $instance->is_html;
+
         return array(
-            'status_code' => $instance->status_code,
+            'status_code' => $body === null ? null : $instance->status_code,
             'errors' => $instance->errors ?: array(),
-            'exists' => (bool) $instance->is_exists,
-            'real_url' => (string) $instance->real_url,
-            'is_html' => (bool) $instance->is_html,
-            'html' => $instance->is_html ? (string) $instance->body : '',
+            'exists' => $body !== null && (bool) $instance->is_exists,
+            'real_url' => $body === null ? '' : (string) $instance->real_url,
+            'is_html' => $isHtml,
+            'html' => $isHtml ? $body : '',
         );
     }
 
