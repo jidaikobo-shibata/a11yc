@@ -46,3 +46,9 @@
 - 表示対象のネイティブ button にアクセシブルな名前がない場合に、達成基準4.1.2のErrorを返す。静的HTMLから子の文字列・画像alt、ARIA、関連label、titleなどを確認する。PHP DOMがない場合は未実行扱い。外部CSSやJavaScriptで成立する名前の検証は対象外。
 - 日英メッセージとコンパイル済みリソース、回帰テストを追加。PHPUnit 47件、PHPStan、PHPCS、Docker standaloneでのHTMLとJSONの結果を確認。
 - 次のパッケージ公開とjwp-a11yへの取り込みは未実施。
+
+## 2026-12-18 ARIA属性値の自動チェック
+
+- ARIA 1.2で列挙値が明確な11属性の設定値を検査し、不正なトークンを4.1.2関連のErrorとして表示する。属性の適用先や参照先の存在確認は別の検査として扱う。空の値はこの検査の対象外。
+- 名前のないボタンの検査とHTMLのDOM解析結果を共有する。PHPUnit 58件、PHPStan、PHPCS、Docker standaloneのHTML・JSON応答を確認。
+- パッケージ公開とWordPress側への取り込みは未実施。

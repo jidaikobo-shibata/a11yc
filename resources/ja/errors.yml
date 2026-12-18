@@ -62,6 +62,12 @@ errors:
     criterions:
       - 4-1-2
 
+  aria_attribute_value_invalid:
+    title: ARIA属性の値が妥当か確認
+    message: ARIA属性の値が無効です。該当箇所に示した候補から、意図した状態や動作を表す値を選んでください。
+    criterions:
+      - 4-1-2
+
   here_link:
     title: リンクの目的が明確でないリンク文字列が存在しないか確認
     message: 「こちら」のような文字列をリンクにしないでください

@@ -2920,6 +2920,15 @@ In addition to analyzing this accessibility checker, you can also use <a href="h
         0 => '4-1-2',
       ),
     ),
+    'aria_attribute_value_invalid' =>
+    array (
+      'title' => 'ARIA attribute has an invalid value',
+      'message' => 'The ARIA attribute value is invalid. Choose an allowed value that represents the intended state or behavior.',
+      'criterions' =>
+      array (
+        0 => '4-1-2',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'here link',

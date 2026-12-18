@@ -5,6 +5,7 @@ namespace Jidaikobo\A11yc;
 class ElementAnalysisContext
 {
     public $sourceHtml = '';
+    public ?\DOMDocument $parsedHtml = null;
     public $ignoredHtml;
     public $lang;
     public $langResolved = false;

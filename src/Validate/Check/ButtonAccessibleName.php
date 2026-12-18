@@ -2,7 +2,6 @@
 
 namespace Jidaikobo\A11yc\Validate\Check;
 
-use DOMDocument;
 use DOMElement;
 use DOMNode;
 use DOMText;
@@ -23,16 +22,8 @@ class ButtonAccessibleName extends Validate
             ValidationRecorder::recordMachineCheck($url, self::CODE, null, 4, $runtime);
             return;
         }
-        if (! class_exists(DOMDocument::class)) {
-            return;
-        }
-
-        $document = new DOMDocument();
-        $parsed = $document->loadHTML(
-            '<?xml encoding="UTF-8">' . $html,
-            LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING
-        );
-        if (! $parsed) {
+        $document = Get::parsedHtml($html, $context);
+        if ($document === null) {
             return;
         }
 

@@ -2960,6 +2960,15 @@ Understandingでは、文脈に依存した読み方（典型的な例は「方�
         0 => '4-1-2',
       ),
     ),
+    'aria_attribute_value_invalid' =>
+    array (
+      'title' => 'ARIA属性の値が妥当か確認',
+      'message' => 'ARIA属性の値が無効です。該当箇所に示した候補から、意図した状態や動作を表す値を選んでください。',
+      'criterions' =>
+      array (
+        0 => '4-1-2',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'リンクの目的が明確でないリンク文字列が存在しないか確認',

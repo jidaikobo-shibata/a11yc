@@ -62,6 +62,12 @@ errors:
     criterions:
       - 4-1-2
 
+  aria_attribute_value_invalid:
+    title: ARIA attribute has an invalid value
+    message: The ARIA attribute value is invalid. Choose an allowed value that represents the intended state or behavior.
+    criterions:
+      - 4-1-2
+
   here_link:
     title: here link
     message: Do not link something like "here" as a link

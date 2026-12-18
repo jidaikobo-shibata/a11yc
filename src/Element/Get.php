@@ -21,6 +21,7 @@ class Get extends Element
     {
         $context = static::resolveContext($url, $context);
         $context->sourceHtml = (string) $html;
+        $context->parsedHtml = null;
         $context->ignoredHtml = null;
         $context->lang = null;
         $context->langResolved = false;
@@ -47,6 +48,29 @@ class Get extends Element
         $str = self::ignoreElementsByStr(static::rawHtml($url, $context));
         $context->ignoredHtml = $str;
         return $context->ignoredHtml;
+    }
+
+    public static function parsedHtml(string $html, ?ElementAnalysisContext $context = null): ?\DOMDocument
+    {
+        if ($context !== null && $context->parsedHtml !== null) {
+            return $context->parsedHtml;
+        }
+        if ($html === '' || ! class_exists(\DOMDocument::class)) {
+            return null;
+        }
+
+        $document = new \DOMDocument();
+        $parsed = $document->loadHTML(
+            '<?xml encoding="UTF-8">' . $html,
+            LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING
+        );
+        if (! $parsed) {
+            return null;
+        }
+        if ($context !== null) {
+            $context->parsedHtml = $document;
+        }
+        return $document;
     }
 
     public static function cachedLang($url, $context = null)
