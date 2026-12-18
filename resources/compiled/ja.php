@@ -2951,6 +2951,15 @@ Understandingでは、文脈に依存した読み方（典型的な例は「方�
         2 => 'G53',
       ),
     ),
+    'button_accessible_name_missing' =>
+    array (
+      'title' => 'button要素にアクセシブルな名前があるか確認',
+      'message' => 'ボタンにアクセシブルな名前がありません。ボタンの目的が伝わるテキストを入れてください。アイコンだけのボタンには、aria-labelなどで名前を付けてください。',
+      'criterions' =>
+      array (
+        0 => '4-1-2',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'リンクの目的が明確でないリンク文字列が存在しないか確認',

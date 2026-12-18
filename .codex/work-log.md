@@ -40,3 +40,9 @@
 - Explicit Japanese/English language options now select matching bundled resources unless an explicit resource path is provided. With neither option, the application defaults remain unchanged.
 - Added four regression tests. PHPUnit passed with 22 tests and 60 assertions; PHPCS and PHPStan passed; Docker and no-dev staging E2E each passed 5 tests.
 - Pending: release/tag/push, production deployment and WordPress plugin integration. Wider HTML parser and API design improvements remain separate tasks.
+
+## 2026-12-18 名前のないボタンの自動チェック
+
+- 表示対象のネイティブ button にアクセシブルな名前がない場合に、達成基準4.1.2のErrorを返す。静的HTMLから子の文字列・画像alt、ARIA、関連label、titleなどを確認する。PHP DOMがない場合は未実行扱い。外部CSSやJavaScriptで成立する名前の検証は対象外。
+- 日英メッセージとコンパイル済みリソース、回帰テストを追加。PHPUnit 47件、PHPStan、PHPCS、Docker standaloneでのHTMLとJSONの結果を確認。
+- 次のパッケージ公開とjwp-a11yへの取り込みは未実施。

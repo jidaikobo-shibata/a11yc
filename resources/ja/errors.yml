@@ -56,6 +56,12 @@ errors:
       - G91
       - G53
 
+  button_accessible_name_missing:
+    title: button要素にアクセシブルな名前があるか確認
+    message: ボタンにアクセシブルな名前がありません。ボタンの目的が伝わるテキストを入れてください。アイコンだけのボタンには、aria-labelなどで名前を付けてください。
+    criterions:
+      - 4-1-2
+
   here_link:
     title: リンクの目的が明確でないリンク文字列が存在しないか確認
     message: 「こちら」のような文字列をリンクにしないでください

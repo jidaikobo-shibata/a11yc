@@ -2911,6 +2911,15 @@ In addition to analyzing this accessibility checker, you can also use <a href="h
         2 => 'G53',
       ),
     ),
+    'button_accessible_name_missing' =>
+    array (
+      'title' => 'Button has no accessible name',
+      'message' => 'Give the button text that describes its purpose. For an icon-only button, provide an accessible name using aria-label or another naming method.',
+      'criterions' =>
+      array (
+        0 => '4-1-2',
+      ),
+    ),
     'here_link' => 
     array (
       'title' => 'here link',
