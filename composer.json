@@ -6,7 +6,7 @@
   "require": {
     "php": ">=8.3",
     "ext-mbstring": "*",
-    "guzzlehttp/guzzle": "^7.15.2",
+    "guzzlehttp/guzzle": "^7.19.1",
     "symfony/polyfill-intl-idn": "^1.38.1"
   },
   "require-dev": {
