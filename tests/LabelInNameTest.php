@@ -32,6 +32,11 @@ final class LabelInNameTest extends TestCase
     {
         return array(
             'Japanese mismatch' => array('<button aria-label="実行">検索</button>', true),
+            'equivalent kana with decomposed dakuten' => array(
+                "<button aria-label=\"ハ\u{3099}ス\">バス</button>",
+                false
+            ),
+            'plain kana is not part of voiced kana' => array("<button aria-label=\"ハ\u{3099}\">ハ</button>", true),
             'link mismatch' => array('<a href="/schedule" aria-label="Events">Schedule</a>', true),
             'contains visible label' => array('<button aria-label="サイト内を検索">検索</button>', false),
             'case, punctuation and spacing' => array('<button aria-label="Search now">SEARCH&nbsp; NOW!</button>', false),

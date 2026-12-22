@@ -3425,8 +3425,8 @@ In addition to analyzing this accessibility checker, you can also use <a href="h
     ),
     'user_scalable_no' => 
     array (
-      'title' => 'user scalable no',
-      'message' => 'If you set user-scalable=no in the viewport setting, users can not change it to the size they like, so avoid it.',
+      'title' => 'Viewport zoom is restricted',
+      'message' => 'The viewport setting disables zoom or sets the maximum scale below 200%. Allow users to zoom to at least 200%.',
       'criterions' => 
       array (
         0 => '1-4-4',

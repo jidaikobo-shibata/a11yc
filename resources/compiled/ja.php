@@ -3486,8 +3486,8 @@ Understandingでは、文脈に依存した読み方（典型的な例は「方�
     ),
     'user_scalable_no' => 
     array (
-      'title' => 'viewport設定にuser-scalable=noが存在しないか確認',
-      'message' => 'viewport設定でuser-scalable=noを設定すると、好みの大きさに変更できないので、避けましょう',
+      'title' => 'viewport設定が拡大を制限しています',
+      'message' => 'viewport設定で拡大が無効になっているか、拡大率の上限が200%未満です。少なくとも200%まで拡大できるようにしてください。',
       'criterions' => 
       array (
         0 => '1-4-4',

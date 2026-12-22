@@ -7,6 +7,7 @@ use DOMXPath;
 use Jidaikobo\A11yc\Element\Get;
 use Jidaikobo\A11yc\Validate;
 use Jidaikobo\A11yc\ValidationRecorder;
+use Normalizer;
 
 class LabelInName extends Validate
 {
@@ -64,6 +65,8 @@ class LabelInName extends Validate
 
     private static function normalize(string $text): string
     {
+        $normalized = Normalizer::normalize($text, Normalizer::FORM_C);
+        $text = $normalized === false ? $text : $normalized;
         $text = preg_replace('/\p{P}+/u', '', $text) ?? $text;
         $text = preg_replace('/[\s\p{Z}]+/u', ' ', $text) ?? $text;
         return mb_strtolower(trim($text), 'UTF-8');
